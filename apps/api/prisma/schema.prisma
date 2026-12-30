@@ -1,0 +1,52 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "postgresql"
+    url = env("DATABASE_URL")
+}
+
+// ENUMS
+enum JoinMode {
+    OPEN
+    APPLICATION
+    INVITE_ONLY
+}
+
+// MODELS
+model User {
+    id              String      @id @default(uuid()) @db.Uuid
+    username        String      @unique
+    email           String      @unique
+    passwordHash    String      
+    displayName     String
+    avatarUrl       String?
+    bio             String?
+    createdAt       DateTime @default(now())
+    updatedAt       DateTime @updatedAt
+
+    // Relation field
+    ownerGuild      Guild[]
+
+    @@map("users")
+}
+
+model Guild {
+    id              String      @id @default(uuid()) @db.Uuid
+    name            String      @unique
+    slug            String      @unique
+    tag             String      @unique
+    description     String?  
+    joinMode        JoinMode    @default(OPEN)
+    inviteCode      String      @unique
+    maxMembers      Int         @default(15)
+    createdAt       DateTime    @default(now())
+    updatedAt       DateTime    @updatedAt
+
+    // Foreign key
+    ownerId        String      @db.Uuid
+    owner           User        @relation(fields: [ownerId], references: [id], onDelete: Restrict)    
+
+    @@map("guilds")
+}
