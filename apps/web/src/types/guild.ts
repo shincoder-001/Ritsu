@@ -33,3 +33,11 @@ export interface GuildMember {
     joinedAt: string;
     user: PublicUser;
 }
+
+export interface CreateGuildInput {
+    name: string;
+    tag: string;
+    description: string | null;
+    joinMode: JoinMode;
+    maxMembers: number;
+}
