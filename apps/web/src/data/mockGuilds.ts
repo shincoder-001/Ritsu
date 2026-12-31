@@ -1,0 +1,75 @@
+import type { Guild, GuildMember } from "../types/guild";
+
+export const MOCK_GUILDS: Guild[] = [
+    {
+    id: "11111111-1111-4111-8111-111111111111",
+    name: "Code Ninjas",
+    slug: "code-ninjas",
+    tag: "CN",
+    description: "Daily CP practice, Graph/DP sprints, and contest upsolving.",
+    joinMode: "OPEN",
+    inviteCode: "CN2026",
+    maxMembers: 20,
+    ownerId: "u1111111-1111-4111-8111-111111111111",
+    createdAt: "2026-12-01T10:00:00.000Z",
+    updatedAt: "2026-12-30T10:00:00.000Z",
+    memberCount: 12,
+    },
+    {
+    id: "22222222-2222-4222-8222-222222222222",
+    name: "Systems Builders",
+    slug: "systems-builders",
+    tag: "SYS",
+    description: "Backend architecture, PostgreSQL tuning, and full-stack projects.",
+    joinMode: "APPLICATION",
+    inviteCode: "SYS404",
+    maxMembers: 15,
+    ownerId: "u2222222-2222-4222-8222-222222222222",
+    createdAt: "2026-12-10T10:00:00.000Z",
+    updatedAt: "2026-12-30T12:00:00.000Z",
+    memberCount: 8,
+    },
+    {
+    id: "33333333-3333-4333-8333-333333333333",
+    name: "Night Owls",
+    slug: "night-owls",
+    tag: "OWL",
+    description: "Invite-only hackathon squad shipping fast prototypes.",
+    joinMode: "INVITE_ONLY",
+    inviteCode: "OWL999",
+    maxMembers: 10,
+    ownerId: "u3333333-3333-4333-8333-333333333333",
+    createdAt: "2026-12-15T10:00:00.000Z",
+    updatedAt: "2026-12-30T15:00:00.000Z",
+    memberCount: 6,
+    },
+];
+
+export const MOCK_MEMBERS: GuildMember[] = [
+    {
+    id: "m1111111-1111-4111-8111-111111111111",
+    guildId: "11111111-1111-4111-8111-111111111111",
+    userId: "u1111111-1111-4111-8111-111111111111",
+    role: "MASTER",
+    joinedAt: "2026-12-01T10:00:00.000Z",
+    user: {
+        id: "u1111111-1111-4111-8111-111111111111",
+        username: "shincoder",
+        displayName: "Shin Coder",
+        avatarUrl: null,
+    },
+    },
+    {
+    id: "m2222222-2222-4222-8222-222222222222",
+    guildId: "11111111-1111-4111-8111-111111111111",
+    userId: "u2222222-2222-4222-8222-222222222222",
+    role: "MANAGER",
+    joinedAt: "2026-12-02T10:00:00.000Z",
+    user: {
+        id: "u2222222-2222-4222-8222-222222222222",
+        username: "manish",
+        displayName: "Manish Jadaun",
+        avatarUrl: null,
+    },
+    },
+];
