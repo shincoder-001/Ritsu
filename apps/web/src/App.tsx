@@ -1,7 +1,8 @@
 import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import GuildExplorerPage from "./pages/guilds/GuildExplorerPage";
- import CreateGuildPage from "./pages/guilds/CreateGuildPage";
+import CreateGuildPage from "./pages/guilds/CreateGuildPage";
+import GuildDetailsPage from "./pages/guilds/GuildDetailsPage";
 export default function App() {
   return (
     <BrowserRouter>
@@ -13,7 +14,7 @@ export default function App() {
             <Route path="/" element={<Navigate to="/guilds" replace />} />
             <Route path="/guilds" element={<GuildExplorerPage />} />
             <Route path="/guilds/new" element={<CreateGuildPage />} />
-            <Route path="/guilds/:slug" element={<h1>Guild Detail Page</h1>} />
+            <Route path="/guilds/:slug" element={<GuildDetailsPage />} />
           </Routes>
         </main>
       </div>
